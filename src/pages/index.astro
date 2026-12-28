@@ -1,0 +1,405 @@
+---
+import BaseLayout from '../layouts/BaseLayout.astro';
+import dgData from '../data/dg-snapshot.json';
+import lipsData from '../data/lips-snapshot.json';
+import { formatEthAmount, formatPercentD16, formatTimestampIso } from '../lib/abi.ts';
+import { DG_PARAM_METADATA } from '../lib/dg-registry.ts';
+import { formatDgParam } from '../lib/digest.ts';
+import { STRINGS } from '../lib/i18n.ts';
+
+const t = STRINGS.en;
+const paramsMap = dgData.params as Record<string, string>;
+const contractsMap = dgData.contracts as Record<string, string>;
+const statusOptions = Array.from(new Set(lipsData.lips.map((l) => l.status))).sort();
+const tagOptions = ['stETH', 'DualGov', 'CSM', 'LDO', 'NodeOps', 'EasyTrack', 'Oracle', 'Security', 'Withdrawals'];
+
+const supportPct = Number(BigInt(dgData.escrow.rageQuitSupportD16 || '0')) / 1e16;
+const secondSealPct = Number(BigInt(paramsMap.secondSealRageQuitSupport || '100000000000000000')) / 1e16;
+const meterWidth = Math.min(100, Math.max(0, secondSealPct > 0 ? (supportPct / secondSealPct) * 100 : 0));
+
+const bootPayload = JSON.stringify({
+  dg: dgData,
+  lips: lipsData,
+  paramMeta: DG_PARAM_METADATA,
+}).replace(/</g, '\\u003c');
+
+function badgeClassFor(status: string): string {
+  const s = status.toLowerCase();
+  if (s === 'implemented' || s === 'executed') return 'badge-implemented';
+  if (s === 'proposed' || s === 'approved' || s === 'scheduled') return 'badge-proposed';
+  if (s === 'draft' || s === 'wip' || s === 'submitted') return 'badge-draft';
+  if (s === 'cancelled' || s === 'withdrawn') return 'badge-cancelled';
+  return 'badge-tag';
+}
+---
+
+<BaseLayout>
+  <div class="shell">
+    <header class="topbar">
+      <div class="brand">
+        <img src="/favicon.svg" alt="" class="brand-mark" width="28" height="28" />
+        <div>
+          <div class="brand-name" data-i18n="siteName">{t.siteName}</div>
+          <div class="brand-sub" data-i18n="tagline">{t.tagline}</div>
+        </div>
+      </div>
+      <div class="topbar-actions">
+        <a href="/rss.xml" class="btn" target="_blank" rel="noreferrer" data-i18n="rssLabel">{t.rssLabel}</a>
+        <a href="/data/dg.json" class="btn" target="_blank" rel="noreferrer" translate="no">JSON</a>
+        <button id="lang-toggle" class="btn" type="button" aria-label="Toggle language">VI</button>
+        <button id="theme-toggle" class="btn btn-icon" type="button" aria-label="Toggle theme">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+            <circle cx="12" cy="12" r="4"></circle>
+            <path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"></path>
+          </svg>
+        </button>
+      </div>
+    </header>
+
+    <section class="hero-grid">
+      <div class="tile">
+        <div class="hero-eyebrow">
+          <span class="hero-dot" aria-hidden="true"></span>
+          <span data-i18n="readOnlyBadge">{t.readOnlyBadge}</span>
+        </div>
+        <h1 class="hero-title" data-i18n="heroTitle">{t.heroTitle}</h1>
+        <p class="hero-desc" data-i18n="heroDesc">{t.heroDesc}</p>
+        <div class="hero-actions">
+          <button id="refresh-rpc-btn" class="btn btn-accent" type="button" data-i18n="refreshBtn">{t.refreshBtn}</button>
+          <button id="export-md-btn" class="btn btn-primary" type="button" data-i18n="exportMd">{t.exportMd}</button>
+          <button id="export-json-btn" class="btn" type="button" data-i18n="exportJson">{t.exportJson}</button>
+        </div>
+      </div>
+
+      <aside class="tile status-tile">
+        <div class="status-header">
+          <span id="source-pill" class="status-pill is-snapshot" data-i18n="sourceSnapshot">{t.sourceSnapshot}</span>
+          <span class="mono" translate="no" id="rpc-host">{new URL(dgData.rpcUrl).hostname}</span>
+        </div>
+        <div class="status-meta">
+          <div class="meta-row">
+            <span class="meta-label">DualGovernance</span>
+            <a class="meta-val" translate="no" href={`https://etherscan.io/address/${dgData.contracts.dualGovernance}`} target="_blank" rel="noreferrer">
+              {`${dgData.contracts.dualGovernance.slice(0, 8)}...${dgData.contracts.dualGovernance.slice(-6)}`}
+            </a>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Ethereum block</span>
+            <a id="meta-block" class="meta-val" translate="no" href={`https://etherscan.io/block/${dgData.blockNumber}`} target="_blank" rel="noreferrer">
+              #{dgData.blockNumber.toLocaleString('en-US')}
+            </a>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">Snapshot UTC</span>
+            <span id="meta-time" class="meta-val" translate="no">{dgData.blockTimestamp.slice(0, 16).replace('T', ' ')}</span>
+          </div>
+          <div class="meta-row">
+            <span class="meta-label">LIPs HEAD</span>
+            <a class="meta-val" translate="no" href={`https://github.com/lidofinance/lido-improvement-proposals/commit/${lipsData.headSha}`} target="_blank" rel="noreferrer">
+              {lipsData.headSha.slice(0, 7)}
+            </a>
+          </div>
+        </div>
+      </aside>
+    </section>
+
+    <section class="kpi-grid" aria-label="Dual Governance metrics">
+      <div class="kpi-tile">
+        <div class="kpi-label" data-i18n="kpiState">{t.kpiState}</div>
+        <div class="kpi-value ok" translate="no" id="kpi-state">{dgData.state.effectiveState}</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label" data-i18n="kpiSupport">{t.kpiSupport}</div>
+        <div class="kpi-value accent" translate="no" id="kpi-support">{formatPercentD16(dgData.escrow.rageQuitSupportD16)}</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label" data-i18n="kpiFirstSeal">{t.kpiFirstSeal}</div>
+        <div class="kpi-value" translate="no" id="kpi-first-seal">{formatPercentD16(paramsMap.firstSealRageQuitSupport || '0')}</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label" data-i18n="kpiSecondSeal">{t.kpiSecondSeal}</div>
+        <div class="kpi-value" translate="no" id="kpi-second-seal">{formatPercentD16(paramsMap.secondSealRageQuitSupport || '0')}</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label" data-i18n="kpiProposals">{t.kpiProposals}</div>
+        <div class="kpi-value" translate="no" id="kpi-proposals">{dgData.proposalsCount}</div>
+      </div>
+      <div class="kpi-tile">
+        <div class="kpi-label" data-i18n="kpiLips">{t.kpiLips}</div>
+        <div class="kpi-value" translate="no">{lipsData.totalCount}</div>
+      </div>
+    </section>
+
+    <section class="escrow-card">
+      <div class="escrow-top">
+        <div class="escrow-title" data-i18n="escrowTitle">{t.escrowTitle}</div>
+        <div class="escrow-stats" translate="no" id="escrow-stats">
+          {formatEthAmount(dgData.escrow.totalStEthLockedShares)} stETH shares locked · Escrow{' '}
+          <a id="escrow-addr" href={`https://etherscan.io/address/${dgData.escrow.signallingEscrowAddress}`} target="_blank" rel="noreferrer">
+            {`${dgData.escrow.signallingEscrowAddress.slice(0, 8)}...${dgData.escrow.signallingEscrowAddress.slice(-6)}`}
+          </a>
+        </div>
+      </div>
+      <div class="meter-track" aria-label="RageQuit seal progress">
+        <div class="meter-fill" id="escrow-meter-fill" style={`width:${meterWidth}%`}></div>
+        <div class="meter-mark" title="First Seal (1%)"></div>
+      </div>
+      <div class="meter-legend">
+        <span>0%</span>
+        <span translate="no">First Seal: {formatPercentD16(paramsMap.firstSealRageQuitSupport || '0')} (VetoSignalling)</span>
+        <span translate="no">Second Seal: {formatPercentD16(paramsMap.secondSealRageQuitSupport || '0')} (RageQuit)</span>
+      </div>
+    </section>
+
+    <nav class="tabs" role="tablist">
+      <button class="tab-btn active" type="button" role="tab" data-tab="dg" aria-selected="true" data-i18n="tabDg">
+        {t.tabDg} ({DG_PARAM_METADATA.length})
+      </button>
+      <button class="tab-btn" type="button" role="tab" data-tab="proposals" aria-selected="false" data-i18n="tabProposals">
+        {t.tabProposals} ({dgData.proposalsCount})
+      </button>
+      <button class="tab-btn" type="button" role="tab" data-tab="lips" aria-selected="false" data-i18n="tabLips">
+        {t.tabLips} ({lipsData.totalCount})
+      </button>
+      <button class="tab-btn" type="button" role="tab" data-tab="timeline" aria-selected="false" data-i18n="tabTimeline">
+        {t.tabTimeline} ({lipsData.transitions.length + lipsData.openPrs.length})
+      </button>
+    </nav>
+
+    <div class="filter-bar">
+      <div class="search-wrap">
+        <input id="filter-search" class="search-input" type="search" placeholder={t.searchPlaceholder} autocomplete="off" />
+      </div>
+      <select id="filter-status" class="select-input" aria-label="Status filter" style="display:none;">
+        <option value="all" data-i18n="allStatuses">{t.allStatuses}</option>
+        {statusOptions.map((st) => (
+          <option value={st}>{st}</option>
+        ))}
+      </select>
+      <select id="filter-tag" class="select-input" aria-label="Stakeholder filter" style="display:none;">
+        <option value="all" data-i18n="allTags">{t.allTags}</option>
+        {tagOptions.map((tag) => (
+          <option value={tag}>{tag}</option>
+        ))}
+      </select>
+    </div>
+
+    <!-- DG Parameters Panel -->
+    <section id="panel-dg" class="panel active" role="tabpanel">
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="colParam">{t.colParam}</th>
+                <th data-i18n="colGroup">{t.colGroup}</th>
+                <th data-i18n="colValue">{t.colValue}</th>
+                <th data-i18n="colDesc">{t.colDesc}</th>
+              </tr>
+            </thead>
+            <tbody id="dg-tbody">
+              {DG_PARAM_METADATA.map((meta) => (
+                <tr data-param-key={meta.key}>
+                  <td>
+                    <div class="param-title">{meta.labelEn}</div>
+                    <div class="param-path" translate="no">{meta.key}</div>
+                  </td>
+                  <td><span class="badge badge-tag" translate="no">{meta.group}</span></td>
+                  <td><div class="param-value" translate="no" data-param-val={meta.key}>{formatDgParam(paramsMap[meta.key] ?? '', meta.unit)}</div></td>
+                  <td style="font-size:0.81rem; color: var(--ink-muted);" data-param-desc={meta.key}>{meta.descEn}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div id="dg-empty" class="empty-state" style="display:none;" data-i18n="emptyFilter">{t.emptyFilter}</div>
+      </div>
+
+      <div class="contracts-section">
+        <div class="section-head">
+          <h2 class="section-title" data-i18n="contractsTitle">{t.contractsTitle}</h2>
+          <p class="section-desc" data-i18n="contractsDesc">{t.contractsDesc}</p>
+        </div>
+        <div class="contracts-grid">
+          {Object.entries(contractsMap).map(([name, addr]) => (
+            <div class="contract-card">
+              <div class="contract-name" translate="no">{name}</div>
+              <a class="contract-addr" translate="no" data-contract-link={name} href={`https://etherscan.io/address/${addr}`} target="_blank" rel="noreferrer">{addr}</a>
+            </div>
+          ))}
+        </div>
+      </div>
+    </section>
+
+    <!-- Timelock Proposals Panel -->
+    <section id="panel-proposals" class="panel" role="tabpanel">
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="colId">{t.colId}</th>
+                <th data-i18n="colStatus">{t.colStatus}</th>
+                <th data-i18n="colSubmitted">{t.colSubmitted}</th>
+                <th data-i18n="colScheduled">{t.colScheduled}</th>
+                <th data-i18n="colExecutor">{t.colExecutor}</th>
+              </tr>
+            </thead>
+            <tbody id="proposals-tbody">
+              {dgData.proposals.map((p) => (
+                <tr>
+                  <td class="mono" translate="no" style="font-weight:600;">#{p.id}</td>
+                  <td><span class={`badge ${badgeClassFor(p.status)}`} translate="no">{p.status}</span></td>
+                  <td class="mono" translate="no" style="font-size:0.78rem; color: var(--ink-muted);">{formatTimestampIso(p.submittedAt)}</td>
+                  <td class="mono" translate="no" style="font-size:0.78rem; color: var(--ink-muted);">{p.scheduledAt > 0 ? formatTimestampIso(p.scheduledAt) : '—'}</td>
+                  <td>
+                    <a class="mono" translate="no" style="font-size:0.76rem;" href={`https://etherscan.io/address/${p.executor}`} target="_blank" rel="noreferrer">
+                      {p.executor}
+                    </a>
+                  </td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div id="proposals-empty" class="empty-state" style="display:none;" data-i18n="emptyFilter">{t.emptyFilter}</div>
+      </div>
+    </section>
+
+    <!-- LIP Index Panel -->
+    <section id="panel-lips" class="panel" role="tabpanel">
+      <div class="table-card">
+        <div class="table-scroll">
+          <table>
+            <thead>
+              <tr>
+                <th data-i18n="colLip">{t.colLip}</th>
+                <th data-i18n="colTitle">{t.colTitle}</th>
+                <th data-i18n="colStatus">{t.colStatus}</th>
+                <th data-i18n="colCreated">{t.colCreated}</th>
+              </tr>
+            </thead>
+            <tbody id="lips-tbody">
+              {lipsData.lips.map((lip) => (
+                <tr class="clickable" data-lip-num={lip.number} data-status={lip.status} data-tags={lip.tags.join(',')}>
+                  <td class="mono" translate="no" style="white-space:nowrap; font-weight:500;">LIP-{lip.number}</td>
+                  <td>
+                    <div class="param-title">{lip.title}</div>
+                    <div class="tag-row" translate="no">
+                      {lip.tags.map((tag) => (
+                        <span class="badge badge-tag" translate="no">{tag}</span>
+                      ))}
+                    </div>
+                  </td>
+                  <td><span class={`badge ${badgeClassFor(lip.status)}`} translate="no">{lip.status}</span></td>
+                  <td class="mono" translate="no" style="font-size:0.78rem; color: var(--ink-muted); white-space:nowrap;">{lip.created ?? '—'}</td>
+                </tr>
+              ))}
+            </tbody>
+          </table>
+        </div>
+        <div id="lips-empty" class="empty-state" style="display:none;" data-i18n="emptyFilter">{t.emptyFilter}</div>
+      </div>
+    </section>
+
+    <!-- LIP Transitions & PRs -->
+    <section id="panel-timeline" class="panel" role="tabpanel">
+      <div class="split-grid">
+        <div class="tile">
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="transitionsTitle">{t.transitionsTitle}</h2>
+            <p class="section-desc" data-i18n="transitionsDesc">{t.transitionsDesc}</p>
+          </div>
+          <div class="event-list" id="transitions-list">
+            {lipsData.transitions.map((tr) => (
+              <div class="event-item" data-tr-lip={tr.lip}>
+                <div class="event-top">
+                  <div style="display:flex; align-items:center; gap:6px; flex-wrap:wrap;" translate="no">
+                    <span class="mono" style="font-size:0.78rem; font-weight:600;">LIP-{tr.lip}</span>
+                    {tr.fromStatus && <span class={`badge ${badgeClassFor(tr.fromStatus)}`}>{tr.fromStatus}</span>}
+                    {tr.fromStatus && <span style="color:var(--ink-faint); font-size:0.78rem;">→</span>}
+                    <span class={`badge ${badgeClassFor(tr.toStatus)}`}>{tr.toStatus}</span>
+                  </div>
+                  <span class="event-date" translate="no">{tr.date.slice(0, 10)}</span>
+                </div>
+                <div class="event-title">{tr.title}</div>
+                <div class="event-meta">
+                  <a href={tr.commitUrl} target="_blank" rel="noreferrer" translate="no">{tr.commitSha}</a>
+                  {' · '}
+                  {tr.message}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+        <div class="tile">
+          <div class="section-head">
+            <h2 class="section-title" data-i18n="openPrsTitle">{t.openPrsTitle}</h2>
+            <p class="section-desc" data-i18n="openPrsDesc">{t.openPrsDesc}</p>
+          </div>
+          <div class="event-list" id="prs-list">
+            {lipsData.openPrs.map((pr) => (
+              <div class="event-item" data-pr-tags={pr.tags.join(',')}>
+                <div class="event-top">
+                  <a href={pr.url} target="_blank" rel="noreferrer" class="mono" translate="no" style="font-size:0.78rem; font-weight:600;">
+                    PR #{pr.number}
+                  </a>
+                  <span class="event-date" translate="no">{pr.updatedAt.slice(0, 10)}</span>
+                </div>
+                <div class="event-title">{pr.title}</div>
+                <div class="event-meta" translate="no">@{pr.author}{pr.draft ? ' · Draft' : ''}</div>
+                <div class="tag-row" translate="no">
+                  {pr.tags.map((tag) => (
+                    <span class="badge badge-tag" translate="no">{tag}</span>
+                  ))}
+                </div>
+              </div>
+            ))}
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <footer class="footer">
+      <div class="footer-links">
+        <a href="https://github.com/vantuann205/lido-dg-watch" target="_blank" rel="noreferrer" data-i18n="footerSource">{t.footerSource}</a>
+        <a href="https://docs.lido.fi/" target="_blank" rel="noreferrer" data-i18n="footerDgDocs">{t.footerDgDocs}</a>
+        <a href="https://github.com/lidofinance/lido-improvement-proposals" target="_blank" rel="noreferrer" data-i18n="footerLips">{t.footerLips}</a>
+        <a href="/rss.xml" target="_blank" rel="noreferrer" translate="no">RSS Feed</a>
+        <a href="/data/dg.json" target="_blank" rel="noreferrer" translate="no">dg.json</a>
+        <a href="/data/lips.json" target="_blank" rel="noreferrer" translate="no">lips.json</a>
+      </div>
+      <div data-i18n="footerNotice">{t.footerNotice}</div>
+    </footer>
+  </div>
+
+  <!-- LIP Detail Drawer -->
+  <div id="detail-backdrop" class="drawer-backdrop" role="dialog" aria-modal="true" aria-labelledby="drawer-title">
+    <div class="drawer">
+      <div class="drawer-head">
+        <div>
+          <div id="drawer-eyebrow" class="mono" translate="no" style="font-size:0.76rem; color:var(--ink-muted);"></div>
+          <h2 id="drawer-title" class="drawer-title"></h2>
+        </div>
+        <button id="drawer-close" class="btn" type="button" data-i18n="detailClose">{t.detailClose}</button>
+      </div>
+      <div id="drawer-badges" translate="no" style="display:flex; flex-wrap:wrap; gap:6px; margin-bottom:10px;"></div>
+      <div class="drawer-section">
+        <div class="drawer-label" data-i18n="detailSummary">{t.detailSummary}</div>
+        <p id="drawer-summary" style="margin:0;"></p>
+      </div>
+      <div class="drawer-section">
+        <div class="drawer-label" data-i18n="detailAuthors">{t.detailAuthors}</div>
+        <div id="drawer-authors" style="color:var(--ink-muted);"></div>
+      </div>
+      <div class="drawer-section">
+        <div class="drawer-label" data-i18n="detailLinks">{t.detailLinks}</div>
+        <div id="drawer-links" class="drawer-links"></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script is:inline type="application/json" id="boot-data" set:html={bootPayload}></script>
+  <script src="../scripts/app.ts"></script>
+</BaseLayout>
