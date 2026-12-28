@@ -1,0 +1,213 @@
+{
+  "generatedAt": "2026-12-28T03:58:27.660Z",
+  "chainId": 1,
+  "rpcUrl": "https://ethereum-rpc.publicnode.com",
+  "blockNumber": 26726288,
+  "blockTimestamp": "2026-12-28T03:58:23.000Z",
+  "contracts": {
+    "dualGovernance": "0xC1db28B3301331277e307FDCfF8DE28242A4486E",
+    "configProvider": "0xa1692af6fdfdd1030e4e9c4bc429986fa64cb5ef",
+    "timelock": "0xCE0425301C85c5Ea2A0873A2dEe44d78E02D2316",
+    "signallingEscrow": "0x165813a31446a98c84e20dda8c101bb3c8228e1c",
+    "rageQuitEscrow": "0x0000000000000000000000000000000000000000",
+    "proposalsCanceller": "0x2e59a20f205bb85a89c53f1936454680651e618e",
+    "resealManager": "0x7914b5a1539b97bd0bbd155757f25fd79a522d24",
+    "resealCommittee": "0xffe21561251c49adccfad065c94fb4931df49081",
+    "tiebreakerCoreCommittee": "0xf65614d73952be91ce0ae7dd9cff25ba15bee2f5",
+    "stEth": "0xae7ab96520DE3A18E5e111B5EaAb095312D7fE84",
+    "wstEth": "0x7f39C581F595B53c5cb19bD0b3f8dA6c935E2Ca0",
+    "withdrawalQueue": "0x889edC2eDab5f40e902b864aD4d7AdE8E412F9B1"
+  },
+  "state": {
+    "effectiveStateCode": 1,
+    "effectiveState": "Normal",
+    "persistedStateCode": 1,
+    "persistedState": "Normal",
+    "persistedStateEnteredAt": 1754648507,
+    "vetoSignallingActivatedAt": 0,
+    "rageQuitRound": 0,
+    "vetoSignallingDuration": 0,
+    "canSubmitProposal": true,
+    "canCancelAllPendingProposals": false
+  },
+  "escrow": {
+    "signallingEscrowAddress": "0x165813a31446a98c84e20dda8c101bb3c8228e1c",
+    "rageQuitEscrowAddress": "0x0000000000000000000000000000000000000000",
+    "rageQuitSupportD16": "1198272",
+    "totalStEthLockedShares": "9198714211247",
+    "totalStEthClaimedEth": "0",
+    "totalUnstEthUnfinalizedShares": "0",
+    "totalUnstEthFinalizedEth": "0"
+  },
+  "tiebreaker": {
+    "isTie": false,
+    "committee": "0xf65614d73952be91ce0ae7dd9cff25ba15bee2f5",
+    "activationTimeout": 31536000,
+    "sealableWithdrawalBlockers": [
+      "0x889edc2edab5f40e902b864ad4d7ade8e412f9b1",
+      "0x0de4ea0184c2ad0baca7183356aea5b8d5bf5c6e",
+      "0xdc00116a0d3e064427da2600449cfd2566b3037b"
+    ]
+  },
+  "params": {
+    "firstSealRageQuitSupport": "10000000000000000",
+    "secondSealRageQuitSupport": "100000000000000000",
+    "minAssetsLockDuration": "18000",
+    "vetoSignallingMinDuration": "432000",
+    "vetoSignallingMaxDuration": "3888000",
+    "vetoSignallingMinActiveDuration": "18000",
+    "vetoSignallingDeactivationMaxDuration": "259200",
+    "vetoCooldownDuration": "18000",
+    "rageQuitExtensionPeriodDuration": "604800",
+    "rageQuitEthWithdrawalsMinDelay": "5184000",
+    "rageQuitEthWithdrawalsMaxDelay": "15552000",
+    "rageQuitEthWithdrawalsDelayGrowth": "1296000",
+    "afterSubmitDelay": "259200",
+    "afterScheduleDelay": "86400",
+    "tiebreakerActivationTimeout": "31536000",
+    "emergencyProtectionEnabled": "true",
+    "emergencyModeActive": "false",
+    "emergencyModeDuration": "2592000",
+    "emergencyProtectionEndsAfter": "1813449600"
+  },
+  "proposalsCount": 17,
+  "proposals": [
+    {
+      "id": 17,
+      "executor": "0x23e0b465633ff5178808f4a75186e2f2f9537021",
+      "submittedAt": 1797860999,
+      "scheduledAt": 1798124795,
+      "statusCode": 3,
+      "status": "Executed"
+    },
+    {
+      "id": 16,
+      "executor": "0x23e0b465633ff5178808f4a75186e2f2f9537021",
+      "submittedAt": 1795441367,
+      "scheduledAt": 1795700903,
+      "statusCode": 3,
+      "status": "Executed"
+    },
+    {
+      "id": 15,
+      "executor": "0x23e0b465633ff5178808f4a75186e2f2f9537021",
+      "submittedAt": 1792415699,
+      "scheduledAt": 1792674959,
+      "statusCode": 3,
+      "status": "Executed"
+    },
+    {
+      "id": 14,
+      "executor": "0x23e0b465633ff5178808f4a75186e2f2f9537021",
+      "submittedAt": 1789991159,
+      "scheduledAt": 1790250935,
+      "statusCode": 3,
+      "status": "Executed"
+    },
+    {
+      "id": 13,
+      "executor": "0x23e0b465633ff5178808f4a75186e2f2f9537021",
+      "submittedAt": 1786366883,
+      "scheduledAt": 1786626131,
+      "statusCode": 3,
+      "status": "Executed"
+    },
+    {
+      "id": 12,
+      "executor": "0x23e0b465633ff5178808f4a75186e2f2f9537021",
+      "submittedAt": 1784558423,
+      "scheduledAt": 1784817707,
+      "statusCode": 3,
+      "status": "Executed"
+    },
+    {
+      "id": 11,
+      "executor": "0x23e0b465633ff5178808f4a75186e2f2f9537021",
+      "submittedAt": 1782137423,
+      "scheduledAt": 1782396659,
+      "statusCode": 3,
+      "status": "Executed"
+    },
+    {
+      "id": 10,
+      "executor": "0x23e0b465633ff5178808f4a75186e2f2f9537021",
+      "submittedAt": 1779115871,
+      "scheduledAt": 1779375311,
+      "statusCode": 3,
+      "status": "Executed"
+    },
+    {
+      "id": 9,
+      "executor": "0x23e0b465633ff5178808f4a75186e2f2f9537021",
+      "submittedAt": 1776098447,
+      "scheduledAt": 1776357695,
+      "statusCode": 3,
+      "status": "Executed"
+    },
+    {
+      "id": 8,
+      "executor": "0x23e0b465633ff5178808f4a75186e2f2f9537021",
+      "submittedAt": 1769346623,
+      "scheduledAt": 1769605871,
+      "statusCode": 3,
+      "status": "Executed"
+    },
+    {
+      "id": 7,
+      "executor": "0x23e0b465633ff5178808f4a75186e2f2f9537021",
+      "submittedAt": 1766240363,
+      "scheduledAt": 1766499587,
+      "statusCode": 3,
+      "status": "Executed"
+    },
+    {
+      "id": 6,
+      "executor": "0x23e0b465633ff5178808f4a75186e2f2f9537021",
+      "submittedAt": 1766239295,
+      "scheduledAt": 1766498543,
+      "statusCode": 3,
+      "status": "Executed"
+    },
+    {
+      "id": 5,
+      "executor": "0x23e0b465633ff5178808f4a75186e2f2f9537021",
+      "submittedAt": 1759073675,
+      "scheduledAt": 1759332995,
+      "statusCode": 3,
+      "status": "Executed"
+    },
+    {
+      "id": 4,
+      "executor": "0x23e0b465633ff5178808f4a75186e2f2f9537021",
+      "submittedAt": 1757355419,
+      "scheduledAt": 1757614643,
+      "statusCode": 3,
+      "status": "Executed"
+    },
+    {
+      "id": 3,
+      "executor": "0x23e0b465633ff5178808f4a75186e2f2f9537021",
+      "submittedAt": 1753696223,
+      "scheduledAt": 1753957355,
+      "statusCode": 3,
+      "status": "Executed"
+    },
+    {
+      "id": 2,
+      "executor": "0x23e0b465633ff5178808f4a75186e2f2f9537021",
+      "submittedAt": 1751292287,
+      "scheduledAt": 1751551559,
+      "statusCode": 3,
+      "status": "Executed"
+    },
+    {
+      "id": 1,
+      "executor": "0x23e0b465633ff5178808f4a75186e2f2f9537021",
+      "submittedAt": 1748527019,
+      "scheduledAt": 1748863175,
+      "statusCode": 3,
+      "status": "Executed"
+    }
+  ],
+  "history": []
+}

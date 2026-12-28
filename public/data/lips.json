@@ -1,0 +1,945 @@
+{
+  "generatedAt": "2026-12-28T03:58:26.988Z",
+  "repo": "lidofinance/lido-improvement-proposals",
+  "branch": "develop",
+  "headSha": "260da4901c53823a2ead7e7d5e27ffa714949eec",
+  "headDate": "2026-12-25T11:52:09+01:00",
+  "totalCount": 44,
+  "lips": [
+    {
+      "number": 48,
+      "filename": "lip-48.md",
+      "title": "Meta: Lido Core + Staking Modules Phase 2",
+      "status": "WIP",
+      "author": "Dmitry Gusakov (@dgusakov)",
+      "created": "2026-12-09",
+      "discussionsTo": null,
+      "summary": "This is a meta LIP. It lists the LIPs that make up the Lido Core + Staking Modules Phase 2 release. It adds no new design. The included LIPs specify the changes.",
+      "tags": [
+        "LDO"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-48.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-48.md"
+    },
+    {
+      "number": 45,
+      "filename": "lip-45.md",
+      "title": "Core and Oracle Hardening",
+      "status": "WIP",
+      "author": "Raman Siamionau (@F4ever)",
+      "created": "2026-11-26",
+      "discussionsTo": null,
+      "summary": "This proposal fixes several known issues in the Lido core contracts and the off-chain oracle. None of them lets anyone take funds. Four of them let a third party delay the daily oracle report or deposits, and one of them leaves a small amount of ETH locked in the withdrawal queue for good. The prop…",
+      "tags": [
+        "Oracle",
+        "Withdrawals"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-45.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-45.md"
+    },
+    {
+      "number": 44,
+      "filename": "lip-44.md",
+      "title": "Optimistic Top-Ups for 0x02 Validators",
+      "status": "WIP",
+      "author": "Raman Siamionau (@F4ever)",
+      "created": "2026-11-16",
+      "discussionsTo": null,
+      "summary": "Lido stakes ETH on a 0x02 validator in two steps. The first deposit of 32 ETH, the seed deposit, creates the validator. Later deposits, the top-ups, raise its balance up to 2,048 ETH. Today a top-up waits until the validator is active, so the ETH for it waits in the Lido buffer during the whole dep…",
+      "tags": [
+        "NodeOps"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-44.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-44.md"
+    },
+    {
+      "number": 43,
+      "filename": "lip-43.md",
+      "title": "Ensuring Compatibility with Ethereum’s Glamsterdam Upgrade",
+      "status": "Proposed",
+      "author": "Dmitry Gusakov (@dgusakov), Dmitry Chernukhin (@madlabman), Raman Siamionau (@F4ever), Alexander H (@hweawer)",
+      "created": "2026-10-01",
+      "discussionsTo": "https://research.lido.fi/t/lip-43-ensuring-compatibility-with-ethereums-glamsterdam-upgrade/12277",
+      "summary": "This proposal outlines changes to the Lido protocol to ensure continuous operation with Ethereum’s upcoming Glamsterdam hardfork, focusing exclusively on compatibility. For the off-chain components of the Accounting, Validator Exit Bus, and performance oracles of the staking modules, this proposal:…",
+      "tags": [
+        "NodeOps",
+        "Oracle",
+        "Withdrawals"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-43.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-43.md"
+    },
+    {
+      "number": 42,
+      "filename": "lip-42.md",
+      "title": "Curated Module v2 Phase 2. ValMart",
+      "status": "Draft",
+      "author": "Dmitry Gusakov (@dgusakov), Sergey Khomutinin (@skhomuti), Dmitry Chernukhin (@madlabman), Vladimir Gorkavenko (@vgorkavenko)",
+      "created": "2026-08-26",
+      "discussionsTo": null,
+      "summary": "Curated Module v2 (CMv2) has laid the foundation for the next phase of the Lido protocol's evolution. The stake allocation mechanism in CMv2 already supports weight-based stake allocation. The missing piece is the way for the Node Operators to influence their stake allocation weight. CMv2 Phase 2 c…",
+      "tags": [
+        "NodeOps"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-42.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-42.md"
+    },
+    {
+      "number": 39,
+      "filename": "lip-39.md",
+      "title": "Lean Oracle Rebase Sanity Check",
+      "status": "WIP",
+      "author": "George Avsetsin, Dmitry Gusakov, Eugene Mamin, Raman Siamionau, Alexandr Kolesnikov",
+      "created": "2026-07-14",
+      "discussionsTo": null,
+      "summary": "Replace the rolling negative CL rebase allowance and positive rebase smoothing with one configurable range model. The Accounting Oracle processes normal reports as usual, exceptional CL accounting decreases or increases require an independent second opinion, and reports beyond hard limits revert. O…",
+      "tags": [
+        "Oracle"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-39.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-39.md"
+    },
+    {
+      "number": 38,
+      "filename": "lip-38.md",
+      "title": "Withdrawals Oracle",
+      "status": "WIP",
+      "author": "Raman Siamionau (@F4ever), Dmitry Gusakov (@dgusakov), Maksim Kuraian (@mkurayan)",
+      "created": "2026-06-26",
+      "discussionsTo": null,
+      "summary": "This proposal changes how the Lido protocol pulls stake back from validators. Instead of relying on Node Operators to pre-sign exit messages and run software to broadcast them, the protocol requests withdrawals directly from the withdrawal credentials contract using EIP-7002. Partial withdrawals ar…",
+      "tags": [
+        "NodeOps",
+        "Oracle",
+        "Withdrawals"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-38.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-38.md"
+    },
+    {
+      "number": 37,
+      "filename": "lip-37.md",
+      "title": "Execution Delegation Framework",
+      "status": "Implemented",
+      "author": "Raman Siamionau (@F4ever), Matsvei Talstalutski (@chasingrainbows)",
+      "created": "2026-06-01",
+      "discussionsTo": "https://research.lido.fi/t/lip-37-execution-delegation-framework-edf/11746",
+      "summary": "This proposal introduces an Execution Delegation Framework (EDF) and adopts it across Lido's Oracle (AO and VEBO) and DSM stacks: 1. Execution Delegation Framework (EDF) — a general-purpose delegation mechanism for permissioned roles, intended as protocol-recommended infrastructure for off-chain co…",
+      "tags": [
+        "Oracle"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-37.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-37.md"
+    },
+    {
+      "number": 36,
+      "filename": "lip-36.md",
+      "title": "NEST — Automated LDO Buyback and Liquidity Provisioning System",
+      "status": "Implemented",
+      "author": "Vasiliy Shapovalov, Vitaly Galaichuk, Jen Kopytina, Alexander Belokon, adcv",
+      "created": "2026-04-20",
+      "discussionsTo": "https://research.lido.fi/t/liquid-buybacks-nest-execution-with-ldo-wsteth-liquidity/10894",
+      "summary": "NEST is a deterministic onchain system that creates a direct rule-based economic link between Lido DAO success and LDO. It enables permissionless conversion of an excess share of staking revenue into LDO via CoW Swap and to pair it with wstETH as DAO-owned liquidity in a Curve LDO/wstETH pool. NEST…",
+      "tags": [
+        "stETH",
+        "CSM",
+        "LDO"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-36.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-36.md"
+    },
+    {
+      "number": 35,
+      "filename": "lip-35.md",
+      "title": "Staking Router v3",
+      "status": "Implemented",
+      "author": "Maksim Kuraian (@mkurayan) , KRogLA (@KRogLA), Alexander Kolesnikov (@eddort), Anna Mukharram (@Amuhar)",
+      "created": "2026-05-22",
+      "discussionsTo": "https://research.lido.fi/t/staking-router-v3-design-implementation-proposal-lip-35/11621",
+      "summary": "Staking Router v3 upgrades Lido's core protocol for EIP-7251 (0x02 validator WCs, referred later as MaxEB). Validator accounting moves from per-validator counts to direct balance tracking, rewards are distributed per-module balance, and the deposit flow switches from a push model orchestrated by th…",
+      "tags": [
+        "NodeOps"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-35.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-35.md"
+    },
+    {
+      "number": 34,
+      "filename": "lip-34.md",
+      "title": "CircuitBreaker — Programmable panic layer",
+      "status": "Implemented",
+      "author": "Azat Serikov",
+      "created": "2026-04-07",
+      "discussionsTo": "https://research.lido.fi/t/circuitbreaker-programmable-panic-layer/11400",
+      "summary": "CircuitBreaker is an emergency pause contract that allows the Lido DAO to grant pause authority to multisig committees (pausers). Pausers can temporarily pause their assigned contracts bypassing the DAO vote. Each pause is single-use: the pauser authority is cleared upon trigger and must be explici…",
+      "tags": [
+        "LDO",
+        "Security"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-34.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-34.md"
+    },
+    {
+      "number": 33,
+      "filename": "lip-33.md",
+      "title": "Community Staking Module v3 and Curated Module v2",
+      "status": "Implemented",
+      "author": "Dmitry Gusakov (@dgusakov), Sergey Khomutinin (@skhomuti), Dmitry Chernukhin (@madlabman), Vladimir Gorkavenko (@vgorkavenko)",
+      "created": "2026-03-18",
+      "discussionsTo": "https://research.lido.fi/t/community-staking-module/5917, https://research.lido.fi/t/future-of-the-curated-module-cmv2-landscape/10929",
+      "summary": "Community Staking Module v3 (CSM v3) is a technical upgrade to the existing CSM v2. It features native support of 0x02 validator withdrawal credentials (assuming operations when each 0x02 validator is fully deposited to 2048 ETH) however under separate instance, not the existing one, and built-in N…",
+      "tags": [
+        "CSM",
+        "NodeOps",
+        "Withdrawals"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-33.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-33.md"
+    },
+    {
+      "number": 32,
+      "filename": "lip-32.md",
+      "title": "Sanity Checks for stVaults",
+      "status": "Implemented",
+      "author": "Alexander Drygin, Greg Shestakov, Victor Petrenko",
+      "created": "2025-09-01",
+      "discussionsTo": "https://research.lido.fi/t/lido-v3-design-implementation-proposal/10665",
+      "summary": "This proposal defines sanity checks for stVaults oracle reporting in Lido V3, establishing safeguards against malicious oracle behavior through on-chain validation of vault parameters and introducing a quarantine mechanism for indirect funding to prevent potential attacks.",
+      "tags": [
+        "CSM",
+        "Oracle"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-32.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-32.md"
+    },
+    {
+      "number": 31,
+      "filename": "lip-31.md",
+      "title": "Expanding stETH liquidity layer with over-collateralized minting",
+      "status": "Implemented",
+      "author": "Alexei Potapkin, Eugene Mamin, Eugene Pshenichnyy, Max Merkulov",
+      "created": "2024-12-06",
+      "discussionsTo": "https://research.lido.fi/t/lido-v3-design-implementation-proposal/10665",
+      "summary": "This proposal introduces an over-collateralized accounting system for stETH, enabling the token to be backed by ether supplied outside the Lido Core pool while preserving full fungibility and 1:1 redeemability.",
+      "tags": [
+        "stETH"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-31.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-31.md"
+    },
+    {
+      "number": 30,
+      "filename": "lip-30.md",
+      "title": "Triggerable Withdrawals Framework",
+      "status": "Implemented",
+      "author": "Raman Siamionau, Evgeniy Pirogov",
+      "created": "2025-05-21",
+      "discussionsTo": "https://research.lido.fi/t/triggerable-withdrawals-framework-in-the-lido-protocol/10299",
+      "summary": "Simple Summary",
+      "tags": [
+        "Oracle",
+        "Withdrawals"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-30.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-30.md"
+    },
+    {
+      "number": 29,
+      "filename": "lip-29.md",
+      "title": "Community Staking Module v2",
+      "status": "Implemented",
+      "author": "Dmitry Gusakov, Sergey Khomutinin, Dmitry Chernukhin, Vladimir Gorkavenko",
+      "created": "2025-05-02",
+      "discussionsTo": "https://research.lido.fi/t/community-staking-module/5917",
+      "summary": "Community Staking Module (CSM) v2 is an evolutionary step in the CSM development. The main features of CSM v2 consist of support for different Node Operator types, improvements in the performance assessment mechanisms, EIP-7002 support, and much more. Detailed description of the features can be fou…",
+      "tags": [
+        "CSM",
+        "NodeOps",
+        "Withdrawals"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-29.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-29.md"
+    },
+    {
+      "number": 28,
+      "filename": "lip-28.md",
+      "title": "Dual Governance",
+      "status": "Implemented",
+      "author": "Sam Kozin, Eugene Pshenichnyy, Victor Suzdalev, Sacha Saint-Leger, Bogdan Kovtun, Hasu, Isidoros Passadis, Vasiliy Shapovalov",
+      "created": "2025-05-22",
+      "discussionsTo": "https://research.lido.fi/t/lip-28-dual-governance/10032",
+      "summary": "1. The LIP is about Dual Governance: the dynamic timelock mechanics which allows stETH holders to safely withdraw their ETH from the protocol in the face of contentious/malicious LDO governance proposal. 2. The document outlines relevant product and technical decisions, as well as highlights the nu…",
+      "tags": [
+        "stETH",
+        "DualGov",
+        "LDO"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-28.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-28.md"
+    },
+    {
+      "number": 27,
+      "filename": "lip-27.md",
+      "title": "Ensuring Compatibility with Ethereum’s Pectra Upgrade",
+      "status": "Implemented",
+      "author": "George Avsetsin",
+      "created": "2024-12-16",
+      "discussionsTo": "https://research.lido.fi/t/lip-27-ensuring-compatibility-with-ethereum-s-pectra-upgrade/9444",
+      "summary": "This proposal outlines changes to the Lido protocol to ensure continuous operation with Ethereum’s upcoming Pectra hardfork, focusing exclusively on compatibility rather than integrating any new features introduced by Pectra.",
+      "tags": [
+        "LDO"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-27.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-27.md"
+    },
+    {
+      "number": 26,
+      "filename": "lip-26.md",
+      "title": "Community Staking Module",
+      "status": "Implemented",
+      "author": "Dmitry Gusakov, Sergey Khomutinin, Dmitry Chernukhin, Vladimir Gorkovenko",
+      "created": "2024-08-02",
+      "discussionsTo": "https://research.lido.fi/t/community-staking-module/5917",
+      "summary": "This proposal introduces the Community Staking Module (CSM), a groundbreaking addition to the Staking Router architecture as the first permissionless staking module. CSM facilitates open access to the Lido on Ethereum validator set, enabling solo and community stakers to participate under favorable…",
+      "tags": [
+        "CSM",
+        "NodeOps"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-26.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-26.md"
+    },
+    {
+      "number": 25,
+      "filename": "lip-25.md",
+      "title": "Staking Router 2.0",
+      "status": "Implemented",
+      "author": "Kirill Minenko, Alexander Lukin",
+      "created": "2024-05-06",
+      "discussionsTo": "https://research.lido.fi/t/lip-25-staking-router-v2-0/7773",
+      "summary": "This proposal introduces Staking Router v2.0 — the upgrade that should be made to support permissionless modules (such as Community Staking Module) and improve security and scalability of the existing Staking Router. The upgrade focuses on enhancing the Deposit Security Module (DSM), the Validator…",
+      "tags": [
+        "CSM",
+        "NodeOps",
+        "Security"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-25.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-25.md"
+    },
+    {
+      "number": 24,
+      "filename": "lip-24.md",
+      "title": "Governance decision forwarding to non-L2 networks using AAVE Delivery Infrastructure",
+      "status": "Implemented",
+      "author": "Yuri Tkachenko, Eugene Mamin",
+      "created": "2024-02-27",
+      "discussionsTo": "https://research.lido.fi/t/network-expansion-workgroup-initiative-governance-decision-forwarding-to-non-l2-networks-lip-24/7446",
+      "summary": "This document advocates for implementing AAVE Delivery Infrastructure (a.DI) as the cross-chain communication abstraction layer for Lido's governance decisions one-way forwarding from Ethereum mainnet to non-L2 networks.",
+      "tags": [
+        "LDO"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-24.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-24.md"
+    },
+    {
+      "number": 23,
+      "filename": "lip-23.md",
+      "title": "Negative rebase sanity check with second opinion",
+      "status": "Implemented",
+      "author": "Alexey Potapkin, Greg Shestakov, Eugene Pshenichnyi, Victor Petrenko",
+      "created": "2024-04-17",
+      "discussionsTo": "https://research.lido.fi/t/lip-23-negative-rebase-sanity-check-with-second-opinion/7543",
+      "summary": "Improve the safety check for the accounting report in the case of a negative rebase, reducing the possible impact size, but with the requirement for a second opinion for extreme cases. As a result impact size of current sanity check reduced by 26 times to 0.19% per day.",
+      "tags": [
+        "Oracle"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-23.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-23.md"
+    },
+    {
+      "number": 22,
+      "filename": "lip-22.md",
+      "title": "stETH on L2",
+      "status": "Implemented",
+      "author": "Anton Kovalchuk, Artyom Veremeenko, Eugene Mamin",
+      "created": "2023-11-10",
+      "discussionsTo": "https://research.lido.fi/t/lip-22-steth-on-l2/6855",
+      "summary": "Propose an architecture framework for the rebasable stETH token on L2 to be used across various Ethereum Layer 2 (L2) networks. The idea is to create a canonical version of stETH on these networks, being wrapped on top of wstETH (sort of 'wrapped twice'). This approach will streamline the process o…",
+      "tags": [
+        "stETH",
+        "Oracle"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-22.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-22.md"
+    },
+    {
+      "number": 21,
+      "filename": "lip-21.md",
+      "title": "Simple On-chain Delegation",
+      "status": "Implemented",
+      "author": "Eugene Pshenichnyy, Ekaterina Zueva, Victor Suzdalev, Alexander Belokon",
+      "created": "2024-03-06",
+      "discussionsTo": "https://research.lido.fi/t/lip-21-simple-on-chain-delegation/6840",
+      "summary": "The Simple On-chain Delegation allows LDO token holders to delegate their voting power to other addresses and delegates to participate in on-chain voting on behalf of their delegated voters.",
+      "tags": [
+        "LDO"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-21.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-21.md"
+    },
+    {
+      "number": 20,
+      "filename": "lip-20.md",
+      "title": "LIP-20. Staking Router",
+      "status": "Implemented",
+      "author": "Nikita Logachev, Eugene Pshenichnyy, Mihail Semenkin, Azat Serikov",
+      "created": "2022-08-29",
+      "discussionsTo": "https://research.lido.fi/t/lip-20-staking-router/",
+      "summary": "Other than the curated set of node operators, the existing monolithic architecture of the registry makes it difficult for Lido to onboard different validator subsets such as community operators, DVT-enabled validators, off-chain and L2 validators. We propose to move to a modular architecture by int…",
+      "tags": [
+        "NodeOps"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-20.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-20.md"
+    },
+    {
+      "number": 19,
+      "filename": "lip-19.md",
+      "title": "Easy Track. Limits for committees",
+      "status": "Implemented",
+      "author": "Ekaterina Zueva, Victor Suzdalev, Eugene Mamin",
+      "created": "2022-08-26",
+      "discussionsTo": "https://research.lido.fi/t/lip-19-easy-track-limits-for-committees/3237",
+      "summary": "This document proposes the implementation of a set of factories for Easy Track. The set is designed to transfer Treasury funds within periodic on-chain limits.",
+      "tags": [
+        "LDO",
+        "EasyTrack"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-19.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-19.md"
+    },
+    {
+      "number": 18,
+      "filename": "lip-18.md",
+      "title": "Vault Contract for Self-Cover Purposes",
+      "status": "Implemented",
+      "author": "Azat Serikov",
+      "created": "2022-09-13",
+      "discussionsTo": "https://research.lido.fi/t/lip-18-vault-contract-for-potential-self-cover-purposes/2992",
+      "summary": "The Lido Reserve Fund is planned to be used by the Lido DAO as a transparent store of funds allocated for potential self-cover purposes.",
+      "tags": [
+        "LDO"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-18.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-18.md"
+    },
+    {
+      "number": 17,
+      "filename": "lip-17.md",
+      "title": "MEV-Boost allowed relays list for Lido",
+      "status": "Implemented",
+      "author": "George Avsetsyn, Artem Veremeenko, Eugene Mamin, Isidoros Passadis",
+      "created": "2022-08-30",
+      "discussionsTo": "https://research.lido.fi/t/lip-17-mev-boost-relays-allowed-list-for-lido/2885",
+      "summary": "The on-chain allowed relays list is planned to be used by Node Operators participating in the Lido protocol after the Merge to extract MEV according to the expected Lido policies.",
+      "tags": [
+        "NodeOps"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-17.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-17.md"
+    },
+    {
+      "number": 16,
+      "filename": "lip-16.md",
+      "title": "Protocol safeguards. Two-phase voting",
+      "status": "Implemented",
+      "author": "Alexey Potapkin, Sam Kozin",
+      "created": "2022-06-01",
+      "discussionsTo": "https://research.lido.fi/t/proposal-last-minute-vote-mitigation/2162/14",
+      "summary": "Split the voting timeframe into two phases, one — for voting 'for' and 'against' and the other — for voting only 'against'",
+      "tags": [
+        "Oracle"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-16.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-16.md"
+    },
+    {
+      "number": 15,
+      "filename": "lip-15.md",
+      "title": "Protocol safeguards. Resume role",
+      "status": "Implemented",
+      "author": "Eugene Mamin, Alexey Potapkin",
+      "created": "2022-05-11",
+      "discussionsTo": "https://research.lido.fi/t/announcement-merge-ready-protocol-service-pack/2184",
+      "summary": "Add RESUMEROLE, which would allow to call unpause function of the Lido.sol contract to differ (theoretically) entity that can pause the protocol from one that can resume it.",
+      "tags": [
+        "Security"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-15.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-15.md"
+    },
+    {
+      "number": 14,
+      "filename": "lip-14.md",
+      "title": "Protocol safeguards. Staking rate limiting",
+      "status": "Implemented",
+      "author": "Eugene Mamin, Sam Kozin, Eugene Pshenichnyy, Aleksei Potapkin",
+      "created": "2022-05-05",
+      "discussionsTo": "https://research.lido.fi/t/announcement-merge-ready-protocol-service-pack/2184",
+      "summary": "We propose to implement a rate limiting mechanics by using the following conventions: - Staking resume/pause - Staking limit set/remove - Staking limit parameters The rate limit is managed by two parameters: - maxStakingLimit - max amount of ETH that could be staked into the protocol to meet the li…",
+      "tags": [
+        "Security"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-14.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-14.md"
+    },
+    {
+      "number": 12,
+      "filename": "lip-12.md",
+      "title": "On-chain part of the rewards distribution after the Merge",
+      "status": "Implemented",
+      "author": "Eugene Pshenichnyy, Eugene Mamin, Artyom Veremeenko",
+      "created": "2022-01-21",
+      "discussionsTo": "https://research.lido.fi/t/lip-12-on-chain-part-of-the-rewards-distribution-after-the-merge/1625",
+      "summary": "The Lido protocol upgrade that re-stakes newly appeared rewards after the Ethereum Merge will happen to achieve rewards compounding.",
+      "tags": [
+        "LDO"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-12.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-12.md"
+    },
+    {
+      "number": 11,
+      "filename": "lip-11.md",
+      "title": "Add a transfer shares function for stETH",
+      "status": "Implemented",
+      "author": "Eugene Mamin, Sam Kozin, Artyom Veremeenko",
+      "created": "2022-01-27",
+      "discussionsTo": "https://research.lido.fi/t/lip-11-add-a-transfer-shares-function-for-steth/1622",
+      "summary": "Add the transferShares function which allows to transfer stETH in a \"rebase-agnostic\" manner: transfer in terms of shares amount (not the token amount).",
+      "tags": [
+        "stETH"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-11.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-11.md"
+    },
+    {
+      "number": 10,
+      "filename": "lip-10.md",
+      "title": "Proxy initializations and LidoOracle upgrade",
+      "status": "Moribund",
+      "author": "Artyom Veremeenko, Sam Kozin, Mihail Semenkin, Eugene Pshenichnyy, Eugene Mamin",
+      "created": "2022-01-25",
+      "discussionsTo": "https://research.lido.fi/t/lip-10-proxy-initializations-and-lidooracle-upgrade/1616",
+      "summary": "NOTE: Lido has moved to using new Solidity versions and uses upgradeable contracts from OpenZeppelin, which already include the Initializable contract. To avoid maintaining two initialization approaches simultaneously (LIP-10 and OZ Initializable), we propose deprecating LIP-10 and later relying on…",
+      "tags": [
+        "Oracle"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-10.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-10.md"
+    },
+    {
+      "number": 9,
+      "filename": "lip-9.md",
+      "title": "Add an explicit log for the stETH burn events",
+      "status": "Implemented",
+      "author": "Eugene Mamin, Artyom Veremeenko",
+      "created": "2022-01-24",
+      "discussionsTo": "https://research.lido.fi/t/lip-9-add-an-explicit-log-for-the-steth-burn-events/1609",
+      "summary": "Add a dedicated event to log the burnShares function invocation backing the on-chain storage state change which incurs stETH token rebase (all token holders get their balances increased).",
+      "tags": [
+        "stETH"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-9.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-9.md"
+    },
+    {
+      "number": 8,
+      "filename": "lip-8.md",
+      "title": "Increase keysOpIndex in assignNextSigningKeys",
+      "status": "Implemented",
+      "author": "George Avsetsin, Artyom Veremeenko",
+      "created": "2022-01-24",
+      "discussionsTo": "https://research.lido.fi/t/lip-8-increase-keysopindex-in-assignnextsigningkeys/1608",
+      "summary": "We propose to call increaseKeysOpIndex if the number of used keys has changed during the call of assignNextSigningKeys (contract NodeOperatorsRegistry).",
+      "tags": [
+        "LDO"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-8.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-8.md"
+    },
+    {
+      "number": 7,
+      "filename": "lip-7.md",
+      "title": "Introduce a composite oracle beacon report receiver",
+      "status": "Implemented",
+      "author": "Eugene Mamin, Sam Kozin, Eugene Pshenichnyy",
+      "created": "2022-01-14",
+      "discussionsTo": "https://research.lido.fi/t/lip-6-in-protocol-coverage-proposal/1468/10",
+      "summary": "To have a possibility of using two or even more Lido Oracle beacon report intercepting callbacks, we introduce a composite oracle beacon report receiver. The last one implements the IBeaconReceiver interface and internally holds an array of nested IBeaconReceiver instances and supplies iterative ex…",
+      "tags": [
+        "Oracle"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-7.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-7.md"
+    },
+    {
+      "number": 6,
+      "filename": "lip-6.md",
+      "title": "In-protocol coverage application mechanism",
+      "status": "Implemented",
+      "author": "Sam Kozin, Eugene Mamin, Eugene Pshenichnyy",
+      "created": "2021-12-03",
+      "discussionsTo": "https://research.lido.fi/t/lip-6-in-protocol-coverage-proposal/1468",
+      "summary": "A coverage application mechanism that provides a way for Lido governance to burn stETH as a means to distributed cover for losses to staking. It doesn’t oblige Lido to cover for losses or introduce any auto-cover arrangements.",
+      "tags": [
+        "stETH"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-6.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-6.md"
+    },
+    {
+      "number": 5,
+      "filename": "lip-5.md",
+      "title": "Mitigations for deposit front-running vulnerability",
+      "status": "Implemented",
+      "author": "Eugene Pshenichnyy, Sam Kozin, Victor Suzdalev, Vasiliy Shapovalov",
+      "created": "2021-10-15",
+      "discussionsTo": "https://research.lido.fi/t/mitigations-for-deposit-front-running-vulnerability/1239",
+      "summary": "On Tuesday, Oct 5, the vulnerability allowing the malicious Node Operator to intercept the user funds on deposits to the Beacon chain in the Lido protocol was reported to Immunefi. On Wednesday, Oct 6, the short-term fix was implemented. Currently, no user funds are at risk, but the deposits to the…",
+      "tags": [
+        "NodeOps",
+        "Oracle"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-5.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-5.md"
+    },
+    {
+      "number": 4,
+      "filename": "lip-4.md",
+      "title": "Protocol safeguards. 72h Aragon Votes",
+      "status": "Implemented",
+      "author": "Victor Suzdalev, Sam Kozin, Eugene Mamin",
+      "created": "2021-09-28",
+      "discussionsTo": "https://research.lido.fi/t/increase-the-dao-voting-duration/1048, https://research.lido.fi/t/increase-aragon-voting-duration-to-72-hours-operation-plan/1915",
+      "summary": ":informationsource: LIP-4 was amended due to a change in the voting duration through the Aragon Vote 184 on March 21, 2025. :informationsource: The Lido DAO took steps to create a more accommodating environment to improve overall governance engagement: the existing three-day on-chain voting duratio…",
+      "tags": [
+        "LDO"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-4.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-4.md"
+    },
+    {
+      "number": 3,
+      "filename": "lip-3.md",
+      "title": "lip-3",
+      "status": "Draft",
+      "author": "Lido Contributors",
+      "created": null,
+      "discussionsTo": null,
+      "summary": "| lip: | title: | status: | author: | discussions-to: | created: | updated: | | --- | --- | --- | --- | --- | --- | --- | | 3 | Easy Track Motions for DAO routine operations | Implemented | Bogdan Kovtun (psirex), Gregory Stepanov (grstepanov) | https://research.lido.fi/t/lip-3-easy-track-motions-v…",
+      "tags": [
+        "EasyTrack"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-3.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-3.md"
+    },
+    {
+      "number": 2,
+      "filename": "lip-2.md",
+      "title": "Oracle contract upgrade to v2",
+      "status": "Implemented",
+      "author": "Denis Glotov",
+      "created": "2021-02-22",
+      "discussionsTo": null,
+      "summary": "Oracle contract upgrade to v2",
+      "tags": [
+        "Oracle"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-2.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-2.md"
+    },
+    {
+      "number": 1,
+      "filename": "lip-1.md",
+      "title": "Oracle interface and reward algorithm specification",
+      "status": "Implemented",
+      "author": "Kirill Varlamov",
+      "created": "2020-11-10",
+      "discussionsTo": null,
+      "summary": "Oracle interface and reward algorithm specification for v0.2.x",
+      "tags": [
+        "Oracle"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-1.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-1.md"
+    },
+    {
+      "number": 0,
+      "filename": "lip-0.md",
+      "title": "LIP Purpose and Guidelines",
+      "status": "WIP",
+      "author": "Lidos Community",
+      "created": "2020-07-22",
+      "discussionsTo": "https://research.lido.fi/t/lido-improvement-proposal-process/16",
+      "summary": "What is an LIP?",
+      "tags": [
+        "LDO"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-0.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-0.md"
+    }
+  ],
+  "transitions": [
+    {
+      "lip": 43,
+      "title": "Ensuring Compatibility with Ethereum’s Glamsterdam Upgrade",
+      "date": "2026-12-09T13:34:24+01:00",
+      "commitSha": "917a78c",
+      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/917a78cca5c72bbce496b2b77ff17be1fe76e8c5",
+      "fromStatus": "Draft",
+      "toStatus": "Proposed",
+      "message": "LIP-43: Mark as proposed and add discussion link"
+    },
+    {
+      "lip": 48,
+      "title": "Meta: Lido Core + Staking Modules Phase 2",
+      "date": "2026-12-09T13:22:47+01:00",
+      "commitSha": "15d1ed9",
+      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/15d1ed9681c1e5ba4d28db5295a2c9f608435eab",
+      "fromStatus": null,
+      "toStatus": "WIP",
+      "message": "LIP-48: Add an LIP draft"
+    },
+    {
+      "lip": 45,
+      "title": "Core and Oracle Hardening",
+      "date": "2026-12-03T12:23:29+01:00",
+      "commitSha": "4359e11",
+      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/4359e1181a1e590ef8d2fc6195c56ddc4c80f32e",
+      "fromStatus": null,
+      "toStatus": "WIP",
+      "message": "LIP-45: Security hardering (#154)"
+    },
+    {
+      "lip": 44,
+      "title": "Optimistic Top-Ups for 0x02 Validators",
+      "date": "2026-11-24T21:12:15+01:00",
+      "commitSha": "2d1a05e",
+      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/2d1a05e8fc02d8653aadee9dc38ceeec4e71297c",
+      "fromStatus": null,
+      "toStatus": "WIP",
+      "message": "feat: optimistic top-ups"
+    },
+    {
+      "lip": 43,
+      "title": "Ensuring Compatibility with Ethereum’s Glamsterdam Upgrade",
+      "date": "2026-11-23T13:57:37+01:00",
+      "commitSha": "1638fc4",
+      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/1638fc4454cc13fb96c94a1003758de63638d678",
+      "fromStatus": null,
+      "toStatus": "Draft",
+      "message": "LIP-43: Ensuring Compatibility with Ethereum’s Glamsterdam Upgrade (#141)"
+    },
+    {
+      "lip": 39,
+      "title": "Lean Oracle Rebase Sanity Check",
+      "date": "2026-11-20T10:39:34+04:00",
+      "commitSha": "04c99b4",
+      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/04c99b4a72b2558d18eb532e54885c97890712e7",
+      "fromStatus": null,
+      "toStatus": "WIP",
+      "message": "LIP-39: simplified negative rebase sanity check (#128)"
+    },
+    {
+      "lip": 38,
+      "title": "Withdrawals Oracle",
+      "date": "2026-11-18T11:21:29+04:00",
+      "commitSha": "d5d786f",
+      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/d5d786f4de3e56d56def4036885f5c2b651552a3",
+      "fromStatus": "Proposed",
+      "toStatus": "WIP",
+      "message": "chore: Status WIP"
+    },
+    {
+      "lip": 35,
+      "title": "Staking Router v3",
+      "date": "2026-11-17T18:45:06+01:00",
+      "commitSha": "28912af",
+      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/28912af9068e2da4affe5c07b004555736be37c3",
+      "fromStatus": "Approved",
+      "toStatus": "Implemented",
+      "message": "feat: update status"
+    },
+    {
+      "lip": 37,
+      "title": "Execution Delegation Framework",
+      "date": "2026-11-17T18:45:06+01:00",
+      "commitSha": "28912af",
+      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/28912af9068e2da4affe5c07b004555736be37c3",
+      "fromStatus": "Proposed",
+      "toStatus": "Implemented",
+      "message": "feat: update status"
+    },
+    {
+      "lip": 38,
+      "title": "Withdrawals Oracle",
+      "date": "2026-11-17T18:45:06+01:00",
+      "commitSha": "28912af",
+      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/28912af9068e2da4affe5c07b004555736be37c3",
+      "fromStatus": "WIP",
+      "toStatus": "Proposed",
+      "message": "feat: update status"
+    },
+    {
+      "lip": 37,
+      "title": "Execution Delegation Framework",
+      "date": "2026-10-01T14:40:31+02:00",
+      "commitSha": "38b0395",
+      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/38b0395245405f12f3806b60e4ddeea95edbc571",
+      "fromStatus": "Proposed",
+      "toStatus": "Implemented",
+      "message": "chore: Mark LIP-37 as implemented"
+    },
+    {
+      "lip": 42,
+      "title": "Curated Module v2 Phase 2. ValMart",
+      "date": "2026-08-31T16:16:26+02:00",
+      "commitSha": "b2bc7ea",
+      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/b2bc7ead0554b0c1196561f5978efef7e83604a2",
+      "fromStatus": null,
+      "toStatus": "Draft",
+      "message": "feat: Initial draft for LIP-42"
+    },
+    {
+      "lip": 36,
+      "title": "NEST — Automated LDO Buyback and Liquidity Provisioning System",
+      "date": "2026-08-14T17:33:27+02:00",
+      "commitSha": "6336c90",
+      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/6336c90e8fc8faba7901f5abae39f04bd9f7b1c4",
+      "fromStatus": "Approved",
+      "toStatus": "Implemented",
+      "message": "LIP-36: set status to implemented"
+    },
+    {
+      "lip": 33,
+      "title": "Community Staking Module v3 and Curated Module v2",
+      "date": "2026-08-13T11:58:52+02:00",
+      "commitSha": "7b588ac",
+      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/7b588ac011563e77ffafdcb26a9e15f09b50f168",
+      "fromStatus": "Approved",
+      "toStatus": "Implemented",
+      "message": "update lip statuses"
+    },
+    {
+      "lip": 35,
+      "title": "Staking Router v3",
+      "date": "2026-08-13T11:58:52+02:00",
+      "commitSha": "7b588ac",
+      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/7b588ac011563e77ffafdcb26a9e15f09b50f168",
+      "fromStatus": "Approved",
+      "toStatus": "Implemented",
+      "message": "update lip statuses"
+    },
+    {
+      "lip": 37,
+      "title": "Execution Delegation Framework",
+      "date": "2026-07-17T11:45:51+02:00",
+      "commitSha": "f96670e",
+      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/f96670e7a8796c346fb856c7ca0b9d061bb47cb2",
+      "fromStatus": "WIP",
+      "toStatus": "Proposed",
+      "message": "feat: rename kdf - edf"
+    },
+    {
+      "lip": 38,
+      "title": "Withdrawals Oracle",
+      "date": "2026-07-01T22:43:30+02:00",
+      "commitSha": "0cb69d0",
+      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/0cb69d051f485635a5baa14941774de2c9d2a8d0",
+      "fromStatus": null,
+      "toStatus": "WIP",
+      "message": "feat: motivated lip-38"
+    }
+  ],
+  "openPrs": [
+    {
+      "number": 177,
+      "title": "[Draft] Active rebalancing",
+      "author": "mkurayan",
+      "updatedAt": "2026-12-24T12:54:23Z",
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/pull/177",
+      "draft": true,
+      "tags": [
+        "LDO"
+      ]
+    },
+    {
+      "number": 174,
+      "title": "LIP-50: Post-Quantum Deposits for Lido Core",
+      "author": "avsetsin",
+      "updatedAt": "2026-12-20T18:45:17Z",
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/pull/174",
+      "draft": true,
+      "tags": [
+        "NodeOps"
+      ]
+    },
+    {
+      "number": 170,
+      "title": "LIP-49: leanXMSS Keys for Staking Modules",
+      "author": "dgusakov",
+      "updatedAt": "2026-12-22T12:30:56Z",
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/pull/170",
+      "draft": true,
+      "tags": [
+        "LDO"
+      ]
+    },
+    {
+      "number": 162,
+      "title": "LIP-47: PQ Material Registration for stVaults",
+      "author": "vgorkavenko",
+      "updatedAt": "2026-12-10T14:03:01Z",
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/pull/162",
+      "draft": true,
+      "tags": [
+        "CSM",
+        "NodeOps"
+      ]
+    },
+    {
+      "number": 161,
+      "title": "LIP-46: PQ Material Registration for Lido Staking Modules",
+      "author": "vgorkavenko",
+      "updatedAt": "2026-12-25T08:46:56Z",
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/pull/161",
+      "draft": false,
+      "tags": [
+        "NodeOps",
+        "Withdrawals"
+      ]
+    },
+    {
+      "number": 134,
+      "title": "LIP-41: Lean Bunker Mode",
+      "author": "avsetsin",
+      "updatedAt": "2026-12-02T08:57:49Z",
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/pull/134",
+      "draft": true,
+      "tags": [
+        "Security"
+      ]
+    },
+    {
+      "number": 132,
+      "title": "LIP-40: Timestamps to hash consensus",
+      "author": "F4ever",
+      "updatedAt": "2026-12-03T14:38:14Z",
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/pull/132",
+      "draft": true,
+      "tags": [
+        "LDO"
+      ]
+    }
+  ]
+}
