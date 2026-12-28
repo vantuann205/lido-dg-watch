@@ -1,0 +1,14 @@
+{
+  "name": "lido-dg-watch",
+  "compatibility_date": "2026-12-28",
+  "assets": {
+    "directory": "./dist",
+    "not_found_handling": "404-page"
+  },
+  "routes": [
+    {
+      "pattern": "dg.esvn.tech",
+      "custom_domain": true
+    }
+  ]
+}
