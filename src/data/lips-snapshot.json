@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-28T07:07:43.990Z",
+  "generatedAt": "2026-12-29T13:58:15.181Z",
   "repo": "lidofinance/lido-improvement-proposals",
   "branch": "develop",
-  "headSha": "260da4901c53823a2ead7e7d5e27ffa714949eec",
-  "headDate": "2026-12-25T11:52:09+01:00",
+  "headSha": "c05e0cf12b04a121aea0721c6b16ecd148461283",
+  "headDate": "2026-12-29T14:17:26+01:00",
   "totalCount": 44,
   "lips": [
     {
@@ -864,11 +864,11 @@
   "openPrs": [
     {
       "number": 177,
-      "title": "[Draft] Active rebalancing",
+      "title": "LIP-51: Active rebalancing",
       "author": "mkurayan",
-      "updatedAt": "2026-12-24T12:54:23Z",
+      "updatedAt": "2026-12-29T11:40:03Z",
       "url": "https://github.com/lidofinance/lido-improvement-proposals/pull/177",
-      "draft": true,
+      "draft": false,
       "tags": [
         "LDO"
       ]
@@ -888,9 +888,9 @@
       "number": 170,
       "title": "LIP-49: leanXMSS Keys for Staking Modules",
       "author": "dgusakov",
-      "updatedAt": "2026-12-22T12:30:56Z",
+      "updatedAt": "2026-12-29T08:41:46Z",
       "url": "https://github.com/lidofinance/lido-improvement-proposals/pull/170",
-      "draft": true,
+      "draft": false,
       "tags": [
         "LDO"
       ]
@@ -911,7 +911,7 @@
       "number": 161,
       "title": "LIP-46: PQ Material Registration for Lido Staking Modules",
       "author": "vgorkavenko",
-      "updatedAt": "2026-12-25T08:46:56Z",
+      "updatedAt": "2026-12-28T15:31:04Z",
       "url": "https://github.com/lidofinance/lido-improvement-proposals/pull/161",
       "draft": false,
       "tags": [

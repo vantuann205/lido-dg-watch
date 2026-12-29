@@ -1,9 +1,9 @@
 {
-  "generatedAt": "2026-12-28T07:07:44.248Z",
+  "generatedAt": "2026-12-29T13:58:15.428Z",
   "chainId": 1,
   "rpcUrl": "https://ethereum-rpc.publicnode.com",
-  "blockNumber": 26727229,
-  "blockTimestamp": "2026-12-28T07:07:35.000Z",
+  "blockNumber": 26736420,
+  "blockTimestamp": "2026-12-29T13:58:11.000Z",
   "contracts": {
     "dualGovernance": "0xC1db28B3301331277e307FDCfF8DE28242A4486E",
     "configProvider": "0xa1692af6fdfdd1030e4e9c4bc429986fa64cb5ef",
@@ -33,7 +33,7 @@
   "escrow": {
     "signallingEscrowAddress": "0x165813a31446a98c84e20dda8c101bb3c8228e1c",
     "rageQuitEscrowAddress": "0x0000000000000000000000000000000000000000",
-    "rageQuitSupportD16": "1198258",
+    "rageQuitSupportD16": "1198700",
     "totalStEthLockedShares": "9198714211247",
     "totalStEthClaimedEth": "0",
     "totalUnstEthUnfinalizedShares": "0",
