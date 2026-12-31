@@ -1,10 +1,10 @@
 {
-  "generatedAt": "2026-12-30T13:10:35.596Z",
+  "generatedAt": "2026-12-31T13:29:22.994Z",
   "repo": "lidofinance/lido-improvement-proposals",
   "branch": "develop",
-  "headSha": "c05e0cf12b04a121aea0721c6b16ecd148461283",
-  "headDate": "2026-12-29T14:17:26+01:00",
-  "totalCount": 44,
+  "headSha": "d09399521d57f4418d1186fba07f520a4402a8b5",
+  "headDate": "2026-12-31T12:21:31+03:00",
+  "totalCount": 45,
   "lips": [
     {
       "number": 48,
@@ -20,6 +20,22 @@
       ],
       "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-48.md",
       "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-48.md"
+    },
+    {
+      "number": 46,
+      "filename": "lip-46.md",
+      "title": "PQ Material Registration for Staking Modules",
+      "status": "Proposed",
+      "author": "Vladimir Gorkavenko (@vgorkavenko), Dmitry Gusakov (@dgusakov)",
+      "created": "2026-12-04",
+      "discussionsTo": "https://research.lido.fi/t/lido-core-staking-pqai-plan/12348",
+      "summary": "Ethereum plans to move validator signatures from BLS to post-quantum signatures. Before the move, [EIP-8483][eip-8483] lets a validator's withdrawal address register post-quantum (PQ) material for that validator. For a validator of a Lido staking module, the withdrawal address is a Lido contract. T…",
+      "tags": [
+        "NodeOps",
+        "Withdrawals"
+      ],
+      "url": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-46.md",
+      "githubUrl": "https://github.com/lidofinance/lido-improvement-proposals/blob/develop/LIPS/lip-46.md"
     },
     {
       "number": 45,
@@ -691,6 +707,16 @@
   ],
   "transitions": [
     {
+      "lip": 46,
+      "title": "PQ Material Registration for Staking Modules",
+      "date": "2026-12-31T10:03:40+01:00",
+      "commitSha": "4e074ff",
+      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/4e074ffecd76caa9d46578e16f85c0604d9dc568",
+      "fromStatus": "WIP",
+      "toStatus": "Proposed",
+      "message": "chore: Update LIP-46 to match implementation. Mark as proposed"
+    },
+    {
       "lip": 43,
       "title": "Ensuring Compatibility with Ethereum’s Glamsterdam Upgrade",
       "date": "2026-12-09T13:34:24+01:00",
@@ -709,6 +735,16 @@
       "fromStatus": null,
       "toStatus": "WIP",
       "message": "LIP-48: Add an LIP draft"
+    },
+    {
+      "lip": 46,
+      "title": "PQ Material Registration for Staking Modules",
+      "date": "2026-12-04T14:02:52+01:00",
+      "commitSha": "2e7ed7b",
+      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/2e7ed7bbad8618e7033ffdf540e4a22f3ea3c906",
+      "fromStatus": null,
+      "toStatus": "WIP",
+      "message": "feat: Initial draft for LIP-46"
     },
     {
       "lip": 45,
@@ -809,56 +845,6 @@
       "fromStatus": null,
       "toStatus": "Draft",
       "message": "feat: Initial draft for LIP-42"
-    },
-    {
-      "lip": 36,
-      "title": "NEST — Automated LDO Buyback and Liquidity Provisioning System",
-      "date": "2026-08-14T17:33:27+02:00",
-      "commitSha": "6336c90",
-      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/6336c90e8fc8faba7901f5abae39f04bd9f7b1c4",
-      "fromStatus": "Approved",
-      "toStatus": "Implemented",
-      "message": "LIP-36: set status to implemented"
-    },
-    {
-      "lip": 33,
-      "title": "Community Staking Module v3 and Curated Module v2",
-      "date": "2026-08-13T11:58:52+02:00",
-      "commitSha": "7b588ac",
-      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/7b588ac011563e77ffafdcb26a9e15f09b50f168",
-      "fromStatus": "Approved",
-      "toStatus": "Implemented",
-      "message": "update lip statuses"
-    },
-    {
-      "lip": 35,
-      "title": "Staking Router v3",
-      "date": "2026-08-13T11:58:52+02:00",
-      "commitSha": "7b588ac",
-      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/7b588ac011563e77ffafdcb26a9e15f09b50f168",
-      "fromStatus": "Approved",
-      "toStatus": "Implemented",
-      "message": "update lip statuses"
-    },
-    {
-      "lip": 37,
-      "title": "Execution Delegation Framework",
-      "date": "2026-07-17T11:45:51+02:00",
-      "commitSha": "f96670e",
-      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/f96670e7a8796c346fb856c7ca0b9d061bb47cb2",
-      "fromStatus": "WIP",
-      "toStatus": "Proposed",
-      "message": "feat: rename kdf - edf"
-    },
-    {
-      "lip": 38,
-      "title": "Withdrawals Oracle",
-      "date": "2026-07-01T22:43:30+02:00",
-      "commitSha": "0cb69d0",
-      "commitUrl": "https://github.com/lidofinance/lido-improvement-proposals/commit/0cb69d051f485635a5baa14941774de2c9d2a8d0",
-      "fromStatus": null,
-      "toStatus": "WIP",
-      "message": "feat: motivated lip-38"
     }
   ],
   "openPrs": [
@@ -899,24 +885,12 @@
       "number": 162,
       "title": "LIP-47: PQ Material Registration for stVaults",
       "author": "vgorkavenko",
-      "updatedAt": "2026-12-10T14:03:01Z",
+      "updatedAt": "2026-12-31T09:21:35Z",
       "url": "https://github.com/lidofinance/lido-improvement-proposals/pull/162",
       "draft": true,
       "tags": [
         "CSM",
         "NodeOps"
-      ]
-    },
-    {
-      "number": 161,
-      "title": "LIP-46: PQ Material Registration for Lido Staking Modules",
-      "author": "vgorkavenko",
-      "updatedAt": "2026-12-28T15:31:04Z",
-      "url": "https://github.com/lidofinance/lido-improvement-proposals/pull/161",
-      "draft": false,
-      "tags": [
-        "NodeOps",
-        "Withdrawals"
       ]
     },
     {
