@@ -1,5 +1,5 @@
 {
-  "generatedAt": "2026-12-31T13:29:22.994Z",
+  "generatedAt": "2027-01-01T13:57:34.995Z",
   "repo": "lidofinance/lido-improvement-proposals",
   "branch": "develop",
   "headSha": "d09399521d57f4418d1186fba07f520a4402a8b5",
@@ -879,18 +879,6 @@
       "draft": false,
       "tags": [
         "LDO"
-      ]
-    },
-    {
-      "number": 162,
-      "title": "LIP-47: PQ Material Registration for stVaults",
-      "author": "vgorkavenko",
-      "updatedAt": "2026-12-31T09:21:35Z",
-      "url": "https://github.com/lidofinance/lido-improvement-proposals/pull/162",
-      "draft": true,
-      "tags": [
-        "CSM",
-        "NodeOps"
       ]
     },
     {
